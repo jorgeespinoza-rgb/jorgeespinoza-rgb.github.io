@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mi primera página en GitHub Pages</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #1e293b, var(--bg));
+      color: var(--text);
+    }
+    main {
+      width: 100%;
+      max-width: 540px;
+      background: var(--card);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 16px;
+      padding: 32px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+    h1 { margin: 0 0 8px; font-size: 1.75rem; }
+    p { margin: 0 0 20px; color: var(--muted); line-height: 1.5; }
+    button {
+      background: var(--accent);
+      color: #082f49;
+      border: 0;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button:hover { filter: brightness(1.08); }
+    #status { margin-top: 16px; font-size: 0.95rem; color: var(--text); }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Hola, GitHub Pages</h1>
+    <p>Prueba rápida publicada desde <code>jorgeespinoza-rgb.github.io</code>.</p>
+    <button id="btn" type="button">Probar clic</button>
+    <p id="status" aria-live="polite">Aún no has hecho clic.</p>
+  </main>
+  <script>
+    let count = 0;
+    const btn = document.getElementById("btn");
+    const status = document.getElementById("status");
+    btn.addEventListener("click", () => {
+      count += 1;
+      status.textContent = `¡Funciona! Clics registrados: ${count}`;
+    });
+  </script>
+</body>
+</html>
